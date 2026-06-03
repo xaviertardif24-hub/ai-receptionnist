@@ -1,0 +1,108 @@
+%%{init: {'theme': 'base', 'themeVariables': {'primaryColor': '#4A90D9', 'primaryTextColor': '#fff', 'primaryBorderColor': '#2C6FAC', 'lineColor': '#333', 'secondaryColor': '#F5A623', 'tertiaryColor': '#7ED321'}}}%%
+
+flowchart TB
+    subgraph CLIENT["📞 Client"]
+        A[Appel téléphonique]
+    end
+
+    subgraph TELECOM["📡 Téléphonie"]
+        B[Twilio<br/>Numéro canadien]
+    end
+
+    subgraph IA["🤖 IA Conversationnelle"]
+        C[Bland AI<br/>Agent vocal FR-QC]
+        C1{Type de<br/>demande ?}
+        C2[Qualification]
+        C3[Collecte d'infos]
+    end
+
+    subgraph SERVEUR["⚙️ Serveur Node.js + Express"]
+        D[Webhook<br/>/webhook/bland-ai]
+        D0[Middleware<br/>Helmet + CORS + Morgan]
+        D1[Validation<br/>des inputs]
+        D2{Traitement}
+        D3[Gestion Urgence]
+        D4[Réservation RDV]
+        D5[Demande Générale]
+        D6[Error Handler<br/>Global]
+    end
+
+    subgraph SERVICES["☁️ Services Externes"]
+        E[Google Calendar<br/>Vérification dispos]
+        F[Google Calendar<br/>Création RDV]
+        G[Twilio SMS<br/>Confirmations]
+        H[Airtable<br/>CRM / Base de données]
+    end
+
+    subgraph CRON["⏰ Tâches Planifiées"]
+        I[node-cron<br/>Rappels 24h avant]
+    end
+
+    subgraph NOTIF["📱 Notifications"]
+        J[SMS Confirmation<br/>au client]
+        K[SMS Notification<br/>au propriétaire]
+        L[Rappel 24h<br/>avant RDV]
+    end
+
+    %% Flux principal
+    A -->|Appel entrant| B
+    B -->|Routage| C
+    C --> C2
+    C2 --> C1
+    C1 -->|Soumission| C3
+    C1 -->|Urgence| C3
+    C1 -->|Suivi| C3
+    C3 -->|Données collectées| D
+
+    %% Serveur
+    D --> D0
+    D0 --> D1
+    D1 --> D2
+    D2 -->|Urgence| D3
+    D2 -->|RDV| D4
+    D2 -->|Général| D5
+
+    %% Services
+    D3 --> G
+    D3 --> H
+    D4 --> E
+    E -->|Créneaux dispo| F
+    F -->|RDV créé| G
+    D4 --> H
+    D5 --> G
+    D5 --> H
+
+    %% Notifications
+    G --> J
+    G --> K
+
+    %% Cron
+    I -->|Chaque jour 9h| E
+    I --> G
+    G --> L
+
+    %% Error handling
+    D1 -.->|Erreur| D6
+    D3 -.->|Erreur| D6
+    D4 -.->|Erreur| D6
+    D5 -.->|Erreur| D6
+
+    %% Styles
+    classDef client fill:#4A90D9,stroke:#2C6FAC,color:white
+    classDef telecom fill:#F5A623,stroke:#D4891E,color:white
+    classDef ia fill:#9B59B6,stroke:#7D3C98,color:white
+    classDef server fill:#2ECC71,stroke:#27AE60,color:white
+    classDef service fill:#3498DB,stroke:#2980B9,color:white
+    classDef cron fill:#E67E22,stroke:#D35400,color:white
+    classDef notif fill:#1ABC9C,stroke:#16A085,color:white
+    classDef error fill:#E74C3C,stroke:#C0392B,color:white
+
+    class A client
+    class B telecom
+    class C,C1,C2,C3 ia
+    class D,D0,D1,D2 server
+    class D3,D4,D5 server
+    class D6 error
+    class E,F,G,H service
+    class I cron
+    class J,K,L notif

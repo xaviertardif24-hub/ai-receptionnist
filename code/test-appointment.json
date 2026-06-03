@@ -1,0 +1,19 @@
+{
+  "call_id": "call_1234567890abcdef",
+  "phone_number": "+15145551234",
+  "direction": "inbound",
+  "transcription": "Client: Bonjour, je m'appelle Xavier. Je voudrais faire une soumission pour rénover mon sous-sol. Agent: Parfait Xavier, je prends bonne note. Quel est votre email et votre adresse? Client: Mon email est xavier@example.com et mon adresse est le 123 rue Sherbrooke à Montréal. Agent: Parfait, je vous propose un rendez-vous le 26 mai à 10h. Client: C'est parfait pour moi, merci!",
+  "concatenated_transcript": "Client: Bonjour, je m'appelle Xavier. Je voudrais faire une soumission pour rénover mon sous-sol. Agent: Parfait Xavier, je prends bonne note. Quel est votre email et votre adresse? Client: Mon email est xavier@example.com et mon adresse est le 123 rue Sherbrooke à Montréal. Agent: Parfait, je vous propose un rendez-vous le 26 mai à 10h. Client: C'est parfait pour moi, merci!",
+  "summary": "Le client Xavier souhaite obtenir une soumission pour la rénovation complète de son sous-sol à Montréal. Rendez-vous de 15 minutes convenu le 26 mai 2026 à 10:00 EST.",
+  "analysis": {
+    "client_name": "Xavier",
+    "client_phone": "+15145551234",
+    "client_email": "xavier@example.com",
+    "project_address": "123 rue Sherbrooke, Montréal",
+    "project_type": "Rénovation de sous-sol",
+    "appointment_date": "2026-05-26",
+    "appointment_time": "10:00",
+    "is_urgent": false,
+    "urgency_details": ""
+  }
+}
